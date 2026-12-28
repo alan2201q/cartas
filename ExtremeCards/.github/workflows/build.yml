@@ -15,10 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: geode-6-gd-2.2091
-            sdk: v6.2.0
-            gd: 2.2091
-
           - label: geode-5-gd-2.2081
             sdk: v5.11.2
             gd: 2.2081
