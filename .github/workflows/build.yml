@@ -1,0 +1,61 @@
+
+name: Build ExtremeCards
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: geode-5-gd-2.2081
+            sdk: v5.11.2
+            gd: 2.2081
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set target versions
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          path = "mod.json"
+
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          data["geode"] = os.environ["SDK"].removeprefix("v")
+
+          for platform in ("win", "mac", "android", "ios"):
+              data["gd"][platform] = os.environ["GD"]
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          PY
+        env:
+          SDK: ${{ matrix.sdk }}
+          GD: ${{ matrix.gd }}
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: ${{ matrix.sdk }}
+          target: iOS
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExtremeCards-${{ matrix.label }}-iOS
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
