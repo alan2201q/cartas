@@ -1,0 +1,44 @@
+{
+  "geode": "v6.2.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "extremecards.collection",
+  "name": "ExtremeCards",
+  "version": "v0.1.1",
+  "developer": "Community project",
+  "description": "AREDL Extreme Demon card collection. All cards are unlocked for browsing.",
+  "links": {
+    "source": "https://github.com/"
+  },
+  "settings": {
+    "language": {
+      "name": "Language",
+      "description": "Interface language.",
+      "type": "string",
+      "one-of": [
+        "English",
+        "Español",
+        "Русский"
+      ],
+      "default": "English"
+    },
+    "refresh-hours": {
+      "name": "Refresh interval (hours)",
+      "description": "How often to refresh the AREDL list.",
+      "type": "int",
+      "min": 1,
+      "max": 72,
+      "default": 12
+    }
+  },
+  "dependencies": {
+    "cdc.level_thumbnails": {
+      "version": ">=2.6.1",
+      "required": false
+    }
+  }
+}
