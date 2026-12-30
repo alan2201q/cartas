@@ -2,43 +2,40 @@
   "geode": "5.11.2",
   "gd": {
     "win": "2.2081",
-    "mac": "2.2081",
     "android": "2.2081",
+    "mac": "2.2081",
     "ios": "2.2081"
   },
-  "id": "extremecards.collection",
+  "version": "v1.5.0",
+  "id": "tuusuario.extremecards",
   "name": "ExtremeCards",
-  "version": "v0.1.1",
-  "developer": "Community project",
-  "description": "AREDL Extreme Demon card collection. All cards are unlocked for browsing.",
-  "links": {
-    "source": "https://github.com/"
+  "developer": "TuUsuario",
+  "description": "Collectible cards for every AREDL Extreme Demon.",
+  "resources": {
+    "files": [
+      "resources/overrides.json"
+    ]
   },
   "settings": {
     "language": {
-      "name": "Language",
-      "description": "Interface language.",
       "type": "string",
+      "name": "Language",
+      "default": "English",
       "one-of": [
         "English",
-        "Español",
-        "Русский"
-      ],
-      "default": "English"
+        "Spanish"
+      ]
     },
-    "refresh-hours": {
-      "name": "Refresh interval (hours)",
-      "description": "How often to refresh the AREDL list.",
+    "music-volume": {
       "type": "int",
-      "min": 1,
-      "max": 72,
-      "default": 12
-    }
-  },
-  "dependencies": {
-    "cdc.level_thumbnails": {
-      "version": ">=2.6.1",
-      "required": true
+      "name": "Music volume",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "control": {
+        "slider": true,
+        "input": true
+      }
     }
   }
 }
