@@ -430,8 +430,8 @@ class CollectionPopup : public geode::Popup, public LevelManagerDelegate {
             // The level page has the song widget, where Jukebox lets you add a NONG
             if (!Loader::get()->isModLoaded("fleym.nongd"))
                 web::openLinkInBrowser("https://geode-sdk.org/mods/fleym.nongd");
-            else { m_burnFrom = {230, 160}; ignite(); }
-            return;
+            else { m_burnFrom = ccp(230, 160); ignite(); }
+return;
         }
         m_downloading = true;
         m_downloadStart = std::chrono::steady_clock::now();
